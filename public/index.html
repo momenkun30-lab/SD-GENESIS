@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta name="sd-build" content="2026-12-14-Q">
+    <meta name="sd-build" content="2026-12-14-R">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SD GENESIS | نحول أفكارك إلى واقع رقمي</title>
@@ -509,6 +509,35 @@
         @keyframes ccY { from { transform:translateY(calc(var(--ry) * -1)) scale(.8); } to { transform:translateY(var(--ry)) scale(1.18); } }
         @keyframes ccSpinP { to { transform:rotate(360deg); } }
         @media (prefers-reduced-motion:reduce) { .cc-x, .cc-y, .cc-planet { animation:none; } }
+        /* ===== بطاقات التواصل ===== */
+        .ct-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+        @media (min-width:640px) and (max-width:1023px) { .ct-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        .ct-card { --ac:#fcd350; --ac2:#e2a31f; --acs:rgba(252,211,80,.13); --acb:rgba(252,211,80,.38); --acg:rgba(252,211,80,.5); position:relative; display:flex; align-items:center; gap:14px; min-height:92px; padding:16px 16px; border-radius:20px; color:#fff; text-decoration:none; border:1.5px solid transparent;
+            background:radial-gradient(120% 140% at 100% 0%, var(--acs), transparent 55%) padding-box, linear-gradient(180deg, rgba(22,22,27,.92), rgba(9,9,12,.94)) padding-box, linear-gradient(135deg, rgba(252,211,80,.55), rgba(233,230,227,.22) 45%, rgba(66,194,84,.45)) border-box;
+            box-shadow:0 14px 30px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05); transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; -webkit-tap-highlight-color:transparent; overflow:hidden; }
+        .ct-card::after { content:''; position:absolute; inset:0; background:linear-gradient(100deg, transparent 35%, rgba(255,255,255,.07) 50%, transparent 65%); transform:translateX(-110%); transition:transform .7s ease; pointer-events:none; }
+        .ct-card:hover { transform:translateY(-3px); box-shadow:0 20px 36px -18px var(--acg), inset 0 1px 0 rgba(255,255,255,.06); }
+        .ct-card:hover::after { transform:translateX(110%); }
+        .ct-card:active { transform:scale(.98); }
+        .ct-card:focus-visible { outline:2px solid var(--ac); outline-offset:3px; }
+        .ct-card--wa { --ac:#25D366; --ac2:#128C7E; --acs:rgba(37,211,102,.13); --acb:rgba(37,211,102,.38); --acg:rgba(37,211,102,.5); }
+        .ct-card--call { --ac:#fcd350; --ac2:#b8860b; --acs:rgba(252,211,80,.13); --acb:rgba(252,211,80,.38); --acg:rgba(252,211,80,.5); }
+        .ct-card--mail { --ac:#e9e6e3; --ac2:#8f8a8c; --acs:rgba(233,230,227,.1); --acb:rgba(233,230,227,.32); --acg:rgba(233,230,227,.35); }
+        .ct-card--loc { --ac:#42c254; --ac2:#189231; --acs:rgba(66,194,84,.13); --acb:rgba(66,194,84,.38); --acg:rgba(66,194,84,.5); }
+        .ct-card__icon { flex-shrink:0; display:grid; place-items:center; width:54px; height:54px; border-radius:16px; font-size:24px; color:#0b0b0d;
+            background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.85), var(--ac) 45%, var(--ac2)); box-shadow:0 8px 20px -8px var(--ac), inset 0 -3px 6px rgba(0,0,0,.25); transition:transform .3s ease; }
+        .ct-card:hover .ct-card__icon { transform:rotate(-6deg) scale(1.06); }
+        .ct-card--wa .ct-card__icon, .ct-card--loc .ct-card__icon { color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+        .ct-card__body { flex:1; min-width:0; display:grid; gap:2px; text-align:start; }
+        .ct-card__title { font-weight:800; font-size:15.5px; line-height:1.4; }
+        .ct-card__value { font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:var(--ac); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; unicode-bidi:plaintext; }
+        .ct-card--loc .ct-card__value { font-family:'Cairo',sans-serif; }
+        .ct-card__hint { font-size:12px; color:rgba(255,255,255,.42); line-height:1.5; }
+        .ct-card__cta { flex-shrink:0; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 14px; border-radius:999px; font-weight:800; font-size:13px; color:var(--ac);
+            background:var(--acs); box-shadow:inset 0 0 0 1px var(--acb); transition:background .2s, transform .25s; }
+        .ct-card:hover .ct-card__cta { background:var(--acb); transform:translateX(-3px); }
+        @media (max-width:380px) { .ct-card { gap:11px; padding:14px 12px; } .ct-card__icon { width:46px; height:46px; font-size:20px; border-radius:14px; } .ct-card__cta { padding:0; width:38px; justify-content:center; } .ct-card__cta-text { display:none; } }
+        @media (prefers-reduced-motion: reduce) { .ct-card, .ct-card::after, .ct-card__icon, .ct-card__cta { transition:none; } }
 </style>
 </head>
 
@@ -822,20 +851,29 @@
             </div>
 
             <div data-aos="fade-left" class="space-y-8">
-                <div class="space-y-4">
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/30 border border-white/[0.03] hover:border-gold-500/10 transition-colors">
-                        <div class="w-11 h-11 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 flex-shrink-0"><i class="fa-solid fa-location-dot"></i></div>
-                        <div><p class="font-semibold text-sm mb-0.5">المقر</p><p class="text-white/40 text-sm">السودان</p></div>
-                    </div>
-                    <a href="https://wa.me/249911920216" target="_blank" rel="noopener" class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/30 border border-white/[0.03] hover:border-gold-500/10 transition-colors">
-                        <div class="w-11 h-11 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 flex-shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
-                        <div><p class="font-semibold text-sm mb-0.5">واتساب</p><p class="text-white/40 text-sm font-inter" dir="ltr">+249 91 192 0216</p></div>
-                    </a>
-                    <a href="mailto:sdgenesis1@gmail.com" class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/30 border border-white/[0.03] hover:border-gold-500/10 transition-colors">
-                        <div class="w-11 h-11 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 flex-shrink-0"><i class="fa-solid fa-envelope"></i></div>
-                        <div><p class="font-semibold text-sm mb-0.5">البريد الإلكتروني</p><p class="text-white/40 text-sm font-inter" dir="ltr">sdgenesis1@gmail.com</p></div>
-                    </a>
-                </div>
+                <!-- ===== بطاقات التواصل: كل بطاقة تفتح وجهتها مباشرة ===== -->
+                <ul class="ct-grid" aria-label="طرق التواصل مع SD GENESIS">
+                    <li><a class="ct-card ct-card--wa" href="https://wa.me/249911920216" target="_blank" rel="noopener" aria-label="مراسلتنا على واتساب: ‎+249 91 192 0216">
+                        <span class="ct-card__icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span class="ct-card__body"><span class="ct-card__title">واتساب</span><span class="ct-card__value" dir="ltr">+249 91 192 0216</span><span class="ct-card__hint">أسرع رد — خلال دقائق</span></span>
+                        <span class="ct-card__cta" aria-hidden="true"><span class="ct-card__cta-text">راسلنا</span><i class="fa-solid fa-arrow-left"></i></span>
+                    </a></li>
+                    <li><a class="ct-card ct-card--call" href="tel:+249124137650" aria-label="اتصل بنا: 0124137650">
+                        <span class="ct-card__icon" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></span>
+                        <span class="ct-card__body"><span class="ct-card__title">المكالمات</span><span class="ct-card__value" dir="ltr">0124137650</span><span class="ct-card__hint">اتصال هاتفي مباشر</span></span>
+                        <span class="ct-card__cta" aria-hidden="true"><span class="ct-card__cta-text">اتصل الآن</span><i class="fa-solid fa-arrow-left"></i></span>
+                    </a></li>
+                    <li><a class="ct-card ct-card--mail" href="mailto:sdgenesis1@gmail.com" aria-label="راسلنا بالبريد الإلكتروني: sdgenesis1@gmail.com">
+                        <span class="ct-card__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="ct-card__body"><span class="ct-card__title">البريد الإلكتروني</span><span class="ct-card__value" dir="ltr">sdgenesis1@gmail.com</span><span class="ct-card__hint">للعروض والمستندات</span></span>
+                        <span class="ct-card__cta" aria-hidden="true"><span class="ct-card__cta-text">أرسل</span><i class="fa-solid fa-arrow-left"></i></span>
+                    </a></li>
+                    <li><a class="ct-card ct-card--loc" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86" target="_blank" rel="noopener" aria-label="المقر: السودان — فتح الخريطة">
+                        <span class="ct-card__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                        <span class="ct-card__body"><span class="ct-card__title">المقر</span><span class="ct-card__value">السودان</span><span class="ct-card__hint">نعمل مع العملاء في كل مكان</span></span>
+                        <span class="ct-card__cta" aria-hidden="true"><span class="ct-card__cta-text">الخريطة</span><i class="fa-solid fa-arrow-left"></i></span>
+                    </a></li>
+                </ul>
             </div>
         </div>
     </div>
@@ -2286,10 +2324,10 @@ window.__buildCssCosmos = function () {
 </script>
 <script src="/future/future.js?v=26-12-Q" defer></script>
 <!-- ===== Build stamp: proves which version is live ===== -->
-<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-12-Q</div>
+<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-12-R</div>
 <script>
 (function(){
-    try{ console.log('SD GENESIS build 2026-12-14-Q'); }catch(e){}
+    try{ console.log('SD GENESIS build 2026-12-14-R'); }catch(e){}
     setTimeout(function(){ var b=document.getElementById('build-stamp'); if(b){ b.style.opacity='0'; setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },900); } },10000);
 })();
 </script>
