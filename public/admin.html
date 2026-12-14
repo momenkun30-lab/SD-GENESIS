@@ -94,6 +94,10 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
 الذكاء الاصطناعي
 </button>
+<button data-nav="projects" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:translate-x-1">
+<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 16l-2-9 5 4 4-7 4 7 5-4-2 9H5zm0 3h14"/></svg>
+صُنع في SD GENESIS
+</button>
 </div>
 </aside>
 
@@ -277,6 +281,15 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 </div>
 </div>
 
+<div data-section-panel="projects" class="space-y-6">
+<div class="flex items-center justify-between flex-wrap gap-3">
+<div><h1 class="text-2xl font-bold">صُنع في SD GENESIS — المشاريع</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">المشاريع التي تظهر في الإطار المتوّج بالصفحة الرئيسية. الضغط على مشروع يفتح بوابة الزمن ثم ينقل الزائر للموقع، أو لصفحة تثبيت التطبيق.</p></div>
+<button id="pj-new-btn" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">+ مشروع جديد</button>
+</div>
+<div id="pj-list" class="space-y-3"><p class="text-slate-400 text-sm">جارٍ التحميل…</p></div>
+</div>
+
 <div data-section-panel="analytics" class="space-y-6">
 <div><h1 class="text-2xl font-bold">التحليلات</h1><p class="text-slate-500 dark:text-slate-400 text-sm mt-1">التنزيلات اليومية خلال آخر 30 يومًا</p></div>
 <div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800">
@@ -372,6 +385,67 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 </div>
 </div>
 
+<div id="pj-form-modal" class="hidden fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl p-6 max-h-[90vh] overflow-y-auto relative">
+<button id="pj-form-close" type="button" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-slate-200" aria-label="إغلاق">✕</button>
+<h2 id="pj-form-title" class="text-lg font-bold mb-5">مشروع جديد</h2>
+<form id="pj-form" class="space-y-4" novalidate>
+<input type="hidden" name="id">
+<div class="grid sm:grid-cols-2 gap-4">
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">اسم المشروع (عربي) *</span>
+<input type="text" name="name" required maxlength="60" placeholder="مثال: قطرة حياة" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">الاسم بالإنجليزية</span>
+<input type="text" name="name_en" maxlength="60" dir="ltr" placeholder="QATRA HAYAT" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+</div>
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">سطر تعريفي قصير</span>
+<input type="text" name="tagline" maxlength="140" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+<fieldset class="block"><legend class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">نوع المشروع *</legend>
+<div class="flex gap-3">
+<label class="flex-1 flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm cursor-pointer"><input type="radio" name="type" value="site" checked class="w-4 h-4"> موقع إلكتروني</label>
+<label class="flex-1 flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm cursor-pointer"><input type="radio" name="type" value="app" class="w-4 h-4"> تطبيق</label>
+</div></fieldset>
+<div id="pj-site-fields">
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">رابط الموقع * (يبدأ بـ https://)</span>
+<input type="url" name="url" dir="ltr" placeholder="https://qatra-hayat.vercel.app" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+</div>
+<div id="pj-app-fields" class="space-y-4 hidden">
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">التطبيق من متجر الموقع (يُحسب عدد التنزيلات)</span>
+<select name="app_slug" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"><option value="">— بدون (استخدم رابط تثبيت خارجي) —</option></select></label>
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">أو رابط تثبيت خارجي (مثل Google Play)</span>
+<input type="url" name="install_url" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=..." class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+<div class="rounded-lg border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+<p class="text-sm font-semibold">فتح التطبيق مباشرة إذا كان مثبتاً (أندرويد — اختياري)</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-6">يعمل في متصفح Chrome على أندرويد فقط، وبشرط أن يكون في التطبيق «رابط فتح» (deep link) مسجّل. بدون هذين الحقلين ينتقل الزائر دائماً إلى صفحة التثبيت.</p>
+<div class="grid sm:grid-cols-2 gap-3">
+<label class="block"><span class="text-xs font-medium text-slate-600 dark:text-slate-400">اسم الحزمة (package)</span>
+<input type="text" name="android_package" dir="ltr" maxlength="150" placeholder="com.sdgenesis.alredline" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+<label class="block"><span class="text-xs font-medium text-slate-600 dark:text-slate-400">رابط الفتح (scheme)</span>
+<input type="text" name="app_scheme" dir="ltr" maxlength="32" placeholder="alredline" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+</div></div>
+</div>
+<div class="rounded-lg border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+<p class="text-sm font-semibold">شعار المشروع (يظهر في الدائرة المتصلة بإطار الاسم)</p>
+<div class="flex items-center gap-4">
+<div id="pj-logo-preview" class="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center overflow-hidden ring-2 ring-amber-400/60 shrink-0"></div>
+<div class="flex-1 space-y-2 min-w-0">
+<input type="file" id="pj-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" class="w-full text-sm text-slate-500">
+<input type="text" name="logo_url" dir="ltr" placeholder="أو رابط صورة https://…" class="w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div></div>
+<p id="pj-logo-status" class="text-xs text-slate-500 hidden"></p>
+</div>
+<div class="grid sm:grid-cols-2 gap-4">
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">الترتيب (الأصغر أولاً)</span>
+<input type="number" name="order" min="0" max="999" value="10" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+<label class="block"><span class="text-sm font-medium text-slate-600 dark:text-slate-400">المعرّف في الرابط (اختياري)</span>
+<input type="text" name="slug" dir="ltr" maxlength="48" placeholder="qatra-hayat" class="mt-1 w-full bg-slate-100 dark:bg-slate-800 border-0 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></label>
+</div>
+<label class="flex items-center gap-3"><input type="checkbox" name="visible" class="w-4 h-4" checked><span class="text-sm font-medium">ظاهر في الصفحة الرئيسية</span></label>
+<p id="pj-form-error" class="text-red-500 text-sm hidden" role="alert"></p>
+<button type="submit" id="pj-form-submit" class="w-full py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60">حفظ المشروع</button>
+</form>
+</div>
+</div>
+
 <div id="video-form-modal" class="hidden fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
 <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl p-6 max-h-[88vh] overflow-y-auto relative">
 <button id="video-form-close" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">✕</button>
@@ -460,6 +534,7 @@ if (section === 'branding') loadBranding();
 if (section === 'designs') { loadCategories(); loadDesigns(); }
 if (section === 'videos') loadVideos();
 if (section === 'ai') loadAi();
+if (section === 'projects') pjLoad();
 toggleSidebar(false);
 }
 navButtons.forEach((btn) => btn.addEventListener('click', () => navigate(btn.dataset.nav)));
@@ -1306,6 +1381,138 @@ alert('تمت إضافة ' + r.added + ' مادة' + (r.skipped.length ? ' — �
 aiLoadEntries();
 } catch (err) { alert('ملف غير صالح: ' + err.message); }
 aiImportFile.value = '';
+});
+// ===== «صُنع في SD GENESIS»: المشاريع في الإطار المتوّج =====
+let pjItems = [];
+const pjList = document.getElementById('pj-list');
+const pjModal = document.getElementById('pj-form-modal');
+const pjForm = document.getElementById('pj-form');
+const pjLogoPreview = document.getElementById('pj-logo-preview');
+const pjLogoStatus = document.getElementById('pj-logo-status');
+function pjSafeImg(u) {
+const s = String(u || '').trim();
+if (/^\/brand\/[A-Za-z0-9/_.-]+$/.test(s) && !s.includes('..')) return s;
+try { const x = new URL(s); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; }
+}
+function pjPreview(u) {
+const src = pjSafeImg(u);
+pjLogoPreview.innerHTML = src ? `<img src="${esc(src)}" alt="" class="w-full h-full object-contain p-1.5">` : '<span class="text-amber-300 text-xs">بلا شعار</span>';
+}
+async function pjLoad() {
+try { pjItems = await api('/projects'); pjRender(); }
+catch (err) { if (err.message !== 'unauthorized') pjList.innerHTML = `<p class="text-red-500 text-sm">${esc(err.message)}</p>`; }
+}
+function pjRender() {
+if (!pjItems.length) {
+pjList.innerHTML = '<div class="bg-white dark:bg-slate-900 rounded-xl p-8 border border-dashed border-slate-300 dark:border-slate-700 text-center"><p class="font-semibold mb-1">لا توجد مشاريع بعد</p><p class="text-slate-500 dark:text-slate-400 text-sm">أضف أول مشروع ليظهر في إطار «صُنع في SD GENESIS».</p></div>';
+return;
+}
+pjList.innerHTML = pjItems.map((p) => {
+const logo = pjSafeImg(p.logo_url);
+const target = p.type === 'site' ? p.url : (p.app_slug ? 'من المتجر: ' + p.app_slug : p.install_url);
+return `<div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 flex items-center gap-4 flex-wrap ${p.visible ? '' : 'opacity-60'}">
+<div class="w-14 h-14 rounded-full bg-slate-900 ring-2 ring-amber-400/60 flex items-center justify-center overflow-hidden shrink-0">${logo ? `<img src="${esc(logo)}" alt="" class="w-full h-full object-contain p-1.5">` : `<span class="text-amber-300 font-bold">${esc(String(p.name).charAt(0))}</span>`}</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2 flex-wrap"><p class="font-bold">${esc(p.name)}</p>${p.name_en ? `<span class="text-xs text-slate-400" dir="ltr">${esc(p.name_en)}</span>` : ''}
+<span class="text-[11px] px-2 py-0.5 rounded-full ${p.type === 'app' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400' : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'} font-semibold">${p.type === 'app' ? 'تطبيق' : 'موقع'}</span>
+${p.visible ? '' : '<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500">مخفي</span>'}
+<span class="text-[11px] text-slate-400">ترتيب ${esc(p.order)}</span></div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate" dir="ltr">${esc(target || '')}</p>
+${p.type === 'app' ? `<p class="text-xs mt-1"><a class="text-blue-600 dark:text-blue-400 hover:underline" href="/get/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">صفحة التثبيت ↗</a>${p.android_package && p.app_scheme ? ' · <span class="text-emerald-600 dark:text-emerald-400">يفتح مباشرة على أندرويد</span>' : ''}</p>` : ''}
+</div>
+<div class="flex gap-2 shrink-0">
+<button data-pjtoggle="${esc(p.id)}" class="px-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">${p.visible ? 'إخفاء' : 'إظهار'}</button>
+<button data-pjedit="${esc(p.id)}" class="px-3 py-1.5 text-xs rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">تعديل</button>
+<button data-pjdel="${esc(p.id)}" class="px-3 py-1.5 text-xs rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400">حذف</button>
+</div></div>`;
+}).join('');
+}
+pjList.addEventListener('click', async (ev) => {
+const b = ev.target.closest('button'); if (!b) return;
+try {
+if (b.dataset.pjdel) { const p = pjItems.find((x) => x.id === b.dataset.pjdel); if (!confirm('حذف «' + (p ? p.name : '') + '» من الإطار نهائيًا؟')) return; await api('/projects/' + encodeURIComponent(b.dataset.pjdel), { method: 'DELETE' }); pjLoad(); }
+else if (b.dataset.pjedit) pjOpen(pjItems.find((x) => x.id === b.dataset.pjedit));
+else if (b.dataset.pjtoggle) { const p = pjItems.find((x) => x.id === b.dataset.pjtoggle); await api('/projects/' + encodeURIComponent(p.id), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visible: !p.visible }) }); pjLoad(); }
+} catch (err) { if (err.message !== 'unauthorized') alert(err.message); }
+});
+function pjTypeChanged() {
+const isApp = pjForm.querySelector('input[name="type"]:checked').value === 'app';
+document.getElementById('pj-site-fields').classList.toggle('hidden', isApp);
+document.getElementById('pj-app-fields').classList.toggle('hidden', !isApp);
+}
+pjForm.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', pjTypeChanged));
+async function pjFillApps(selected) {
+const sel = pjForm.elements.app_slug;
+let apps = [];
+try { apps = await api('/apps'); } catch {}
+sel.innerHTML = '<option value="">— بدون (استخدم رابط تثبيت خارجي) —</option>' + apps.map((a) => `<option value="${esc(a.slug)}">${esc(a.name)}${a.published ? '' : ' (غير منشور)'}</option>`).join('');
+sel.value = selected || '';
+}
+function pjOpen(p) {
+document.getElementById('pj-form-error').classList.add('hidden');
+pjLogoStatus.classList.add('hidden');
+document.getElementById('pj-form-title').textContent = p ? 'تعديل مشروع' : 'مشروع جديد';
+pjForm.reset();
+const f = pjForm.elements;
+f.id.value = p ? p.id : '';
+f.name.value = p ? p.name : '';
+f.name_en.value = p ? (p.name_en || '') : '';
+f.tagline.value = p ? (p.tagline || '') : '';
+pjForm.querySelector(`input[name="type"][value="${p && p.type === 'app' ? 'app' : 'site'}"]`).checked = true;
+f.url.value = p ? (p.url || '') : '';
+f.install_url.value = p ? (p.install_url || '') : '';
+f.android_package.value = p ? (p.android_package || '') : '';
+f.app_scheme.value = p ? (p.app_scheme || '') : '';
+f.logo_url.value = p ? (p.logo_url || '') : '';
+f.order.value = p ? p.order : (pjItems.length ? Math.max(...pjItems.map((x) => Number(x.order) || 0)) + 1 : 1);
+f.slug.value = p ? (p.slug || '') : '';
+f.visible.checked = p ? p.visible : true;
+document.getElementById('pj-logo-file').value = '';
+pjPreview(f.logo_url.value);
+pjTypeChanged();
+pjFillApps(p ? p.app_slug : '');
+pjModal.classList.remove('hidden');
+}
+document.getElementById('pj-new-btn').addEventListener('click', () => pjOpen(null));
+document.getElementById('pj-form-close').addEventListener('click', () => pjModal.classList.add('hidden'));
+pjModal.addEventListener('click', (e) => { if (e.target === pjModal) pjModal.classList.add('hidden'); });
+pjForm.elements.logo_url.addEventListener('input', () => pjPreview(pjForm.elements.logo_url.value));
+// رفع الشعار مباشرة إلى التخزين (نفس طريقة رفع ملفات التطبيقات)، ثم يُحفظ رابطه
+document.getElementById('pj-logo-file').addEventListener('change', async (e) => {
+const file = e.target.files[0]; if (!file) return;
+if (file.size > 5 * 1024 * 1024) { alert('الحد الأقصى لحجم الشعار 5 ميجابايت'); e.target.value = ''; return; }
+const btn = document.getElementById('pj-form-submit'); btn.disabled = true;
+pjLogoStatus.textContent = 'جارٍ رفع الشعار…'; pjLogoStatus.classList.remove('hidden');
+try {
+const r = await fetch('/api/admin/upload/sign', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename: file.name, size: file.size }) });
+const info = await r.json().catch(() => ({}));
+if (r.status === 401) { showLogin(); throw new Error('unauthorized'); }
+if (!r.ok) throw new Error(info.error || 'تعذر تجهيز الرفع');
+await putToSigned(info.signedUrl, file, (p) => { pjLogoStatus.textContent = 'جارٍ رفع الشعار… ' + Math.round(p * 100) + '%'; });
+pjForm.elements.logo_url.value = info.publicUrl;
+pjPreview(info.publicUrl);
+pjLogoStatus.textContent = 'تم رفع الشعار ✓ — اضغط «حفظ المشروع»';
+} catch (err) { pjLogoStatus.textContent = err.message === 'unauthorized' ? '' : 'فشل رفع الشعار: ' + err.message; }
+finally { btn.disabled = false; }
+});
+pjForm.addEventListener('submit', async (e) => {
+e.preventDefault();
+const err = document.getElementById('pj-form-error'); err.classList.add('hidden');
+const f = pjForm.elements;
+const id = f.id.value;
+const type = pjForm.querySelector('input[name="type"]:checked').value;
+const body = {
+name: f.name.value, name_en: f.name_en.value, tagline: f.tagline.value, type,
+url: type === 'site' ? f.url.value : '', app_slug: type === 'app' ? f.app_slug.value : '', install_url: type === 'app' ? f.install_url.value : '',
+android_package: type === 'app' ? f.android_package.value : '', app_scheme: type === 'app' ? f.app_scheme.value : '',
+logo_url: f.logo_url.value, order: f.order.value, slug: f.slug.value, visible: f.visible.checked,
+};
+const btn = document.getElementById('pj-form-submit'); btn.disabled = true;
+try {
+await api('/projects' + (id ? '/' + encodeURIComponent(id) : ''), { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+pjModal.classList.add('hidden'); pjLoad();
+} catch (ex) { if (ex.message !== 'unauthorized') { err.textContent = ex.message; err.classList.remove('hidden'); } }
+finally { btn.disabled = false; }
 });
 </script>
 </body>

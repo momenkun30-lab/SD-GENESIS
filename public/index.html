@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta name="sd-build" content="2026-11-26-P">
+    <meta name="sd-build" content="2026-12-14-Q">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SD GENESIS | نحول أفكارك إلى واقع رقمي</title>
@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/future/future.css?v=26-12-Q">
 
     <script>
         tailwind.config = {
@@ -176,11 +177,6 @@
         .future-orb { position:absolute; inset:36%; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; font-weight:900; font-size:clamp(1rem,4vw,1.4rem); color:#fff;
             background:radial-gradient(circle at 35% 30%, #fff8dc, #D4AF37 45%, #5a4500 100%); box-shadow:0 0 50px rgba(245,224,140,0.55), 0 0 110px rgba(212,175,55,0.25); animation:orbpulse 4s ease-in-out infinite; }
         @keyframes orbpulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.07); } }
-        .pillar { position:relative; background:rgba(17,17,17,0.6); border:1px solid rgba(212,175,55,0.1); border-radius:18px; padding:26px 22px; transition:transform .4s ease, border-color .4s ease, box-shadow .4s ease; overflow:hidden; }
-        .pillar::before { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent); transition:left .8s ease; }
-        .pillar:hover { transform:translateY(-6px); border-color:rgba(245,224,140,0.4); box-shadow:0 18px 50px rgba(212,175,55,0.1); }
-        .pillar:hover::before { left:140%; }
-        .pillar-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; color:#F5D060; background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(255,255,255,0.04)); border:1px solid rgba(245,224,140,0.2); margin-bottom:16px; }
 
         /* ===== Rotating light border on the selected service ===== */
         @property --ga { syntax:'<angle>'; initial-value:0deg; inherits:false; }
@@ -695,11 +691,23 @@
                 </div>
             </div>
         </div>
-        <div class="grid sm:grid-cols-3 gap-5 mt-14 pillars-3">
-            <div class="pillar" data-aos="fade-up" data-aos-delay="0"><div class="pillar-icon"><i class="fa-solid fa-lightbulb"></i></div><h3 class="font-bold mb-2">الابتكار</h3><p class="text-white/40 text-sm leading-relaxed">أفكار جديدة بتصاميم تصنع الفرق وتسبق التوقعات.</p></div>
-            <div class="pillar" data-aos="fade-up" data-aos-delay="100"><div class="pillar-icon"><i class="fa-solid fa-cloud"></i></div><h3 class="font-bold mb-2">منصات سحابية</h3><p class="text-white/40 text-sm leading-relaxed">منتجات حديثة جاهزة للنمو وتعمل على جميع الأجهزة.</p></div>
-            <div class="pillar" data-aos="fade-up" data-aos-delay="200"><div class="pillar-icon"><i class="fa-solid fa-rocket"></i></div><h3 class="font-bold mb-2">الطموح</h3><p class="text-white/40 text-sm leading-relaxed">رؤيتنا أن نكون من أبرز الشركات التكنولوجية في المنطقة.</p></div>
-        </div>
+        <!-- ===== «صُنع في SD GENESIS»: إطار متوّج + مجرة + مشاريع الشركة (بوابة الزمن عند الضغط) ===== -->
+        <section class="fx-show mt-12 sm:mt-16" id="made-in-sdg" data-fx-show aria-labelledby="fx-title">
+            <div class="fx-show__panel">
+                <span class="fx-frame-fx" aria-hidden="true"></span>
+                <div class="fx-crown fx-show__crown" data-fx-crown aria-hidden="true"></div>
+                <div class="fx-space">
+                    <div class="fx-sky" data-fx-sky aria-hidden="true"></div>
+                    <div class="fx-show__body">
+                        <div class="fx-hub" data-fx-hub aria-hidden="true"></div>
+                        <h2 class="fx-title" id="fx-title"><span class="fx-cycle">صُنع في</span> <span class="fx-cycle fx-title__brand">SD GENESIS</span></h2>
+                        <p class="fx-sub">مشاريع حقيقية أتت من المستقبل — اضغط على أي مشروع لتعبر إليه عبر بوابة الزمن.</p>
+                        <ul class="fx-projects" data-fx-projects aria-label="مشاريع صُنعت في SD GENESIS" aria-busy="true"></ul>
+                    </div>
+                </div>
+                <div class="fx-seal" data-fx-seal aria-hidden="true"></div>
+            </div>
+        </section>
     </div>
 </section>
 
@@ -2276,11 +2284,12 @@ window.__buildCssCosmos = function () {
     window.addEventListener('error', function (e) { (window.__sdErrors = window.__sdErrors || []).push('window: ' + e.message + ' @' + (e.lineno || '')); });
 })();
 </script>
+<script src="/future/future.js?v=26-12-Q" defer></script>
 <!-- ===== Build stamp: proves which version is live ===== -->
-<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-11-P</div>
+<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-12-Q</div>
 <script>
 (function(){
-    try{ console.log('SD GENESIS build 2026-11-26-P'); }catch(e){}
+    try{ console.log('SD GENESIS build 2026-12-14-Q'); }catch(e){}
     setTimeout(function(){ var b=document.getElementById('build-stamp'); if(b){ b.style.opacity='0'; setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },900); } },10000);
 })();
 </script>

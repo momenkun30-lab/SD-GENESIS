@@ -79,6 +79,7 @@ const SEED_V2 = [
     keywords: ['اسمك', 'روستار', 'roastar', 'المساعد', 'name', 'who'],
     answer: 'أنا روستار (Roastar)، المساعد الذكي الخاص بمنصة SD GENESIS، وأنا هنا لمساعدتك والإجابة عن أسئلتك.\nI\'m Roastar — the AI assistant of the SD GENESIS platform.' },
 ];
+const IDENTITY_HINT = /(اسم|روستار|roastar|من انت|من انتي|مين انت|منو انت|عرفني|نفسك|name|who are you|who r u)/i;
 const IDENTITY_AR = 'أنا روستار (Roastar)، المساعد الذكي الخاص بمنصة SD GENESIS، وأنا هنا لمساعدتك والإجابة عن أسئلتك.';
 const IDENTITY_EN = "I'm Roastar, the AI assistant of the SD GENESIS platform, here to help you and answer your questions.";
 /** "what is your name / who are you" -- answered the same way in every conversation, even with no model and no matching entry */
@@ -182,6 +183,9 @@ async function ask(db, message, history) {
       if (r2.answered) r = r2;
     }
   }
+  // the assistant's identity entry shares words like «الذكاء الاصطناعي» with ordinary questions («اشرح الذكاء الاصطناعي»):
+  // only use it when the visitor is really asking about the assistant itself
+  if (r.answered && r.entry.question === SEED_V2[0].question && !IDENTITY_HINT.test(norm(message))) r = { answered: false, suggestions: [], score: r.score };
   if (r.answered) {
     return { answered: true, answer: r.entry.answer, matched_question: r.entry.question, category: r.entry.category || '', entry_id: r.entry._id, suggestions: [], score: r.score, ctx };
   }

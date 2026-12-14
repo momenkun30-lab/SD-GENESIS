@@ -15,6 +15,8 @@ const CACHEABLE = [
   /^\/api\/designs\/[^/?]+(\/[^/?]+)?(\?.*)?$/,
   /^\/api\/categories\/[^/?]+(\/[^/?]+)?(\?.*)?$/,
   /^\/api\/ai\/config(\?.*)?$/,
+  /^\/api\/projects(\?.*)?$/,
+  /^\/api\/projects\/[^/?]+(\?.*)?$/,
 ];
 
 function microCache({ ttl = 15000, max = 300, edge = { sMaxAge: 30, swr: 120 } } = {}) {

@@ -33,6 +33,9 @@ const adminVideosApi = require('./routes/admin-videos');
 const express_ = express;   // fallback routers when the assistant files are not deployed yet
 const aiApi = optional(() => require('./routes/ai'), express_.Router().all('*', (req, res) => res.status(503).json({ error: 'المساعد غير متاح حاليًا' })), 'ai');
 const adminAiApi = optional(() => require('./routes/admin-ai'), express_.Router().all('*', (req, res) => res.status(503).json({ error: 'قسم المساعد غير مثبت على الخادم' })), 'admin-ai');
+// «صُنع في SD GENESIS»: if these files are not uploaded yet the home page simply shows no projects
+const projectsApi = optional(() => require('./routes/projects'), express_.Router().get('/', (req, res) => res.json([])).all('*', (req, res) => res.status(404).json({ error: 'غير موجود' })), 'projects');
+const adminProjectsApi = optional(() => require('./routes/admin-projects'), express_.Router().all('*', (req, res) => res.status(503).json({ error: 'قسم المشاريع غير مثبت على الخادم' })), 'admin-projects');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -76,6 +79,8 @@ app.use('/api/videos', videosApi);
 app.use('/api/admin/videos', adminVideosApi);
 app.use('/api/ai', aiApi);
 app.use('/api/admin/ai', adminAiApi);
+app.use('/api/projects', projectsApi);
+app.use('/api/admin/projects', adminProjectsApi);
 
 // icons/screenshots/app files/branding/design images are hosted on Supabase — public/ only serves the site itself
 app.use(express.static(path.join(__dirname, '..', 'public'), {
@@ -98,6 +103,11 @@ app.get('/products', (req, res) => {
 // the AI centre is its own page (approved-knowledge chat); /ai and /ai-chat/ also land there
 app.get(['/ai-chat', '/ai-chat/', '/ai'], (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'ai-chat.html'));
+});
+
+// app install page for «صُنع في SD GENESIS» (same space background, install button, congratulations)
+app.get(['/get/:slug', '/get/:slug/'], (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'get.html'));
 });
 
 app.get('/admin', (req, res) => {
