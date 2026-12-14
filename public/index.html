@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta name="sd-build" content="2026-12-14-S">
+    <meta name="sd-build" content="2026-12-14-T">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SD GENESIS | نحول أفكارك إلى واقع رقمي</title>
@@ -512,11 +512,16 @@
         /* ===== بطاقات التواصل — بهوية الموقع: أسود عميق + ذهبي معدني ===== */
         .ct-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
         @media (min-width:640px) and (max-width:1023px) { .ct-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-        .ct-card { position:relative; display:flex; align-items:center; gap:14px; min-height:92px; padding:16px; border-radius:20px; color:#fff; text-decoration:none; border:1px solid transparent; overflow:hidden; -webkit-tap-highlight-color:transparent;
-            background:radial-gradient(120% 140% at 100% 0%, rgba(212,175,55,.12), transparent 55%) padding-box, linear-gradient(180deg, rgba(17,17,17,.92), rgba(5,5,5,.95)) padding-box, linear-gradient(135deg, rgba(245,224,140,.6), rgba(212,175,55,.18) 40%, rgba(139,111,0,.12) 60%, rgba(245,208,96,.5)) border-box;
-            box-shadow:0 14px 30px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05); transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+        /* شفافة: الخلفية النجمية تظهر من خلفها، ويبقى نفس الإطار الذهبي */
+        .ct-card { position:relative; display:flex; align-items:center; gap:14px; min-height:92px; padding:16px; border-radius:20px; color:#fff; text-decoration:none; overflow:hidden; -webkit-tap-highlight-color:transparent;
+            background:radial-gradient(120% 140% at 100% 0%, rgba(212,175,55,.07), transparent 60%);
+            box-shadow:0 0 22px -12px rgba(212,175,55,.35); transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .3s ease; }
+        .ct-card::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+            background:linear-gradient(135deg, rgba(245,224,140,.75), rgba(212,175,55,.25) 40%, rgba(139,111,0,.18) 60%, rgba(245,208,96,.65));
+            -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+        .ct-card .ct-card__title, .ct-card .ct-card__value, .ct-card .ct-card__hint { text-shadow:0 1px 3px rgba(0,0,0,.9); }
         .ct-card::after { content:''; position:absolute; inset:0; background:linear-gradient(100deg, transparent 35%, rgba(245,224,140,.08) 50%, transparent 65%); transform:translateX(-110%); transition:transform .7s ease; pointer-events:none; }
-        .ct-card:hover { transform:translateY(-3px); box-shadow:0 18px 36px -18px rgba(212,175,55,.45), 0 0 24px -10px rgba(245,224,140,.3), inset 0 1px 0 rgba(255,255,255,.06); }
+        .ct-card:hover { transform:translateY(-3px); background:radial-gradient(120% 140% at 100% 0%, rgba(212,175,55,.13), transparent 60%); box-shadow:0 0 30px -10px rgba(212,175,55,.5); }
         .ct-card:hover::after { transform:translateX(110%); }
         .ct-card:active { transform:scale(.98); }
         .ct-card:focus-visible { outline:2px solid #F5D060; outline-offset:3px; }
@@ -529,7 +534,7 @@
         .ct-card__title { font-weight:800; font-size:15.5px; line-height:1.4; }
         .ct-card__value { font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#F5D060; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; unicode-bidi:plaintext; }
         .ct-card__value--ar { font-family:'Cairo',sans-serif; }
-        .ct-card__hint { font-size:12px; color:rgba(255,255,255,.42); line-height:1.5; }
+        .ct-card__hint { font-size:12px; color:rgba(255,255,255,.55); line-height:1.5; }
         /* الزر: نفس زر الموقع الذهبي (btn-gold) */
         .ct-card__cta { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:800; white-space:nowrap; }
         .ct-card__cta i { font-size:12px; }
@@ -2323,10 +2328,10 @@ window.__buildCssCosmos = function () {
 </script>
 <script src="/future/future.js?v=26-12-Q" defer></script>
 <!-- ===== Build stamp: proves which version is live ===== -->
-<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-12-S</div>
+<div id="build-stamp" style="position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid #d4af37;color:#f5e08c;font:600 12px Cairo,sans-serif;direction:rtl;transition:opacity .8s;pointer-events:none">✓ النسخة الجديدة 26-12-T</div>
 <script>
 (function(){
-    try{ console.log('SD GENESIS build 2026-12-14-S'); }catch(e){}
+    try{ console.log('SD GENESIS build 2026-12-14-T'); }catch(e){}
     setTimeout(function(){ var b=document.getElementById('build-stamp'); if(b){ b.style.opacity='0'; setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },900); } },10000);
 })();
 </script>
